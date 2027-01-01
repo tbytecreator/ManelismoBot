@@ -9,7 +9,7 @@ Chatbot que simula a personalidade e pensamento de **Manoel Alves Ferreira Neto*
 - 🚀 Frontend moderno em React 18
 - 🐳 Totalmente containerizado com Docker
 - 📚 Documentação completa
-- 🧠 Respostas por IA com LLM local (Ollama + deepseek-r1:8b)
+- 🧠 Respostas por IA com LLM local (Ollama, modelo configurável)
 - 💬 Chat interativo em tempo real
 
 ## 📋 Pré-requisitos
@@ -50,7 +50,17 @@ Acesse:
 - Backend API: <http://localhost:8080>
 - Health check: <http://localhost:8080/api/health>
 
-Observação: na primeira execução, o backend baixa automaticamente o modelo gratuito `deepseek-r1:8b`, então o primeiro start pode levar alguns minutos.
+#### Escolher o modelo do Ollama
+
+Se `OLLAMA_MODEL` estiver vazia ou ausente, o Compose usa `tinyllama:1.1b`. Para experimentar outro modelo sem editar o arquivo de composição, execute na raiz do projeto:
+
+```bash
+OLLAMA_MODEL=llama3.2:3b docker compose up --build
+```
+
+Para manter a escolha, adicione `OLLAMA_MODEL=llama3.2:3b` ao arquivo `.env` ao lado de `docker-compose.yml`. A variável do terminal tem prioridade. Confira o valor com `docker compose config` antes de iniciar os serviços.
+
+O Ollama do contêiner usa o volume `ollama-data`, separado da instalação local. Se o modelo ainda não estiver nesse volume, o backend inicia o download em segundo plano. Para voltar ao padrão, remova a variável do terminal e do arquivo e rode `docker compose up` novamente. Não é preciso apagar o volume.
 
 ### Opção 2: Docker Build Manual
 

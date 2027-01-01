@@ -44,9 +44,16 @@ if [ "$READY" -ne 1 ]; then
     tail -n 80 "$OLLAMA_LOG_FILE" || true
   fi
 else
-  if ollama list | awk 'NR>1 {print $1}' | grep -q "^${MODEL_NAME}\(:.*\)\?$"; then
+  # Sem uma tag explícita, o Ollama resolve o nome para :latest.
+  if ollama list | awk -v model="$MODEL_NAME" '
+    NR > 1 && ($1 == model || $1 == model ":latest") { found = 1 }
+    END { exit !found }
+  '; then
     echo "[startup] Modelo ja disponivel no Ollama: $MODEL_NAME"
-  elif pgrep -af "ollama pull ${MODEL_NAME}" >/dev/null 2>&1; then
+  elif pgrep -af '^ollama pull ' 2>/dev/null | awk -v model="$MODEL_NAME" '
+    $4 == model { found = 1 }
+    END { exit !found }
+  '; then
     echo "[startup] Download do modelo ja esta em andamento: $MODEL_NAME"
     echo "[startup] Acompanhe em: $OLLAMA_PULL_LOG_FILE"
   else

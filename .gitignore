@@ -19,6 +19,7 @@ yarn-error.log*
 *.swo
 *~
 .DS_Store
+/.env
 .env.local
 .env.*.local
 

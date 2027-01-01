@@ -10,7 +10,7 @@ http://localhost:8080
 
 ### 1. Ask Question
 
-Processa uma pergunta e retorna a resposta do bot, gerada por um LLM local (`deepseek-r1:8b`) via Ollama.
+Processa uma pergunta e retorna a resposta do bot, gerada por um LLM local via Ollama.
 
 **Endpoint:** `POST /api/ask`
 
@@ -45,7 +45,7 @@ Content-Type: application/json
 
 **Comportamento:**
 - O backend envia a pergunta para o Ollama local (`POST /api/generate`)
-- O modelo padrão é `deepseek-r1:8b`
+- O modelo padrão é `tinyllama:1.1b`. Defina `OLLAMA_MODEL` para escolher outro
 - Se o modelo ainda estiver inicializando, o backend retorna uma mensagem de fallback
 
 ### 2. Health Check
@@ -162,7 +162,7 @@ console.log(data.status); // "ok"
 ## Roadmap
 
 - [ ] Integração com LLM para respostas mais sofisticadas
-- [x] Integração com LLM local via Ollama (`deepseek-r1:8b`)
+- [x] Integração com LLM local via Ollama
 - [ ] Base de dados para histórico de conversas
 - [ ] Autenticação com API keys
 - [ ] Rate limiting por usuário

@@ -18,7 +18,7 @@ docker compose build
 docker compose up
 ```
 
-Observação: na primeira execução, o backend baixa automaticamente o modelo gratuito `deepseek-r1:8b`.
+O backend baixa o modelo selecionado se ele ainda não estiver no volume do Ollama. Veja [como escolher o modelo](../README.md#escolher-o-modelo-do-ollama) com `OLLAMA_MODEL`.
 
 Backend estará disponível em `http://localhost:8080`
 Frontend estará disponível em `http://localhost:3000`
